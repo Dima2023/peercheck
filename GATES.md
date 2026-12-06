@@ -7,11 +7,11 @@
 [x] G3 network builds with the skill's build script (no errors).
   CHECK: node $SKILL/scripts/build_network.mjs peercheck.hocon --manifest agent-manifest.json --check  EXPECT: exit 0
 [x] G4 CLI: `node cli/peercheck.mjs <url>` prints report, exit code 1 on high findings.
-G5 hosted over HTTPS (Vercel): manifest + network JSON public with CORS; fixtures on a 2nd origin.
+[x] G5 hosted over HTTPS (Vercel): manifest + network JSON public with CORS; fixtures on a 2nd origin.
   CHECK: curl -sI <url>/agent-manifest.json | grep -i access-control-allow-origin
 [x] G6 check_network asks consent (irreversible dialog) before contacting third-party origin; page form also asks.
 [x] G7 check runs with no LLM key (page button) — judges can try without a key.
-[x] G8 (local) PeerCheck validates itself via its own URL (passes the official check_partner.mjs).
-G9 README + Devpost text + screenshots.
+[x] G8 (live) PeerCheck validates itself via its own URL (passes the official check_partner.mjs).
+[~] G9 (README+DEVPOST.md+screens done; final screens with real model pending) README + Devpost text + screenshots.
 G10 video < 2 min, Dmitry narrates himself (rule: not AI-generated) — OWNER.
 G11 submission on Devpost — only after owner's «да».
