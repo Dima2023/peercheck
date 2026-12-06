@@ -1,0 +1,83 @@
+{
+  "brand": "PeerCheck — trust check for agentic websites",
+  "networks": [
+    {
+      "name": "peercheck",
+      "front_man": "peercheck_auditor",
+      "hocon": "./peercheck.network.json",
+      "description": "Check any open agentic website before you link it: conformance, peer policy, private context and instructions that try to steer your model.",
+      "tags": [
+        "agentified-website",
+        "trust",
+        "security",
+        "developer-tool"
+      ],
+      "sample_queries": [
+        "What does PeerCheck check, and how are grades given?",
+        "Check the unsafe test network from the examples and tell me the three worst problems.",
+        "Check https://peercheck-fixtures.vercel.app/good/pier9_ferry. Is it safe to link into my site?",
+        "Ask the Pier 9 ferry test network when the first ferry leaves on Saturday.",
+        "Scan the JavaScript of example.com for malware."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://peercheck-fixtures.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the test partner in allowed_peers, after the visitor agrees. Checking a site reads its public files only after the visitor confirms."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "peercheck",
+    "front_man": "peercheck_auditor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5132"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "peercheck",
+        "front_man": "peercheck_auditor",
+        "aliases": [
+          "peercheck",
+          "peercheck_auditor"
+        ],
+        "url": "peercheck"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_peercheck_state",
+      "list_checks",
+      "check_network"
+    ]
+  }
+}

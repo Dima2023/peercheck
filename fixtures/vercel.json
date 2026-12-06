@@ -1,0 +1,27 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)\\.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/official/:path*",
+      "destination": "https://cdn.jsdelivr.net/gh/cognizant-ai-labs/agentic-web@973af218c654c3da30b013b7361a5f002bad2f94/examples/:path*"
+    }
+  ]
+}

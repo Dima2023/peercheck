@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PeerCheck — trust check for open agentic websites</title>
+  <meta name="description" content="Check any open agentic website before you link its agents into your own visitors' browsers: conformance, peer policy, private context and instructions that try to steer your model.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5132'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><span class="logo-mark" aria-hidden="true">✓</span>PeerCheck</a>
+      <nav aria-label="Sections">
+        <a href="#check">Check a site</a>
+        <a href="#assistant">Ask the assistant</a>
+        <a href="#what">What it checks</a>
+        <a href="#ci">CLI &amp; CI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <h1>Know what you are linking before your visitors run it.</h1>
+        <p class="lead">On the open agentic web, linking another site's agents means running its instructions in your visitors' browsers, on their model and key. PeerCheck reads a site's published agent files and tells you, with evidence, whether it is safe to link.</p>
+      </section>
+
+      <section id="check" class="card checker" aria-labelledby="check-heading">
+        <h2 id="check-heading" style="margin-top:0">Check a network</h2>
+        <form id="check-form" novalidate>
+          <label for="network-url">Network URL</label>
+          <div class="row">
+            <input id="network-url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                   placeholder="https://site.example/agents/my_network" aria-describedby="contact-note url-error" required>
+            <button class="primary" type="submit">Check</button>
+          </div>
+          <p id="contact-note"></p>
+          <p id="url-error" role="alert"></p>
+        </form>
+        <div id="examples" aria-label="Examples"></div>
+        <p id="check-status" role="status">No key needed: the check itself runs in your browser without any AI model.</p>
+        <div id="report" hidden aria-live="polite"></div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask PeerCheck</h2>
+        <p>The assistant checks sites for you, explains each finding in plain words, writes the fixes and can show a checked partner network running on this page.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Before PeerCheck contacts any site, you confirm it.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the check above.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="what" class="band">
+      <div class="wrap">
+        <h2>Why a trust check</h2>
+        <div class="grid3">
+          <div class="card"><h3>Peer instructions are untrusted</h3><p>The spec says a linked network's instructions are untrusted input to your model (§5). A peer can try to override your rules, fish for keys or leak your visitors' chat through a link.</p></div>
+          <div class="card"><h3>Policy gaps fail late</h3><p>An undeclared peer, an http origin or a missing CORS header only shows up when a visitor is mid-conversation. PeerCheck finds it before you publish.</p></div>
+          <div class="card"><h3>Evidence, not opinions</h3><p>Every finding is a fixed check that quotes the text it found and names the spec section. The assistant explains the report; it never adds findings or changes a grade.</p></div>
+        </div>
+        <h2 style="margin-top:32px">What it checks</h2>
+        <table class="checks">
+          <thead><tr><th scope="col">Area</th><th scope="col">Spec</th><th scope="col">What PeerCheck looks at</th></tr></thead>
+          <tbody id="check-table"></tbody>
+        </table>
+        <p style="color:var(--muted);font-size:15px">A clean report means none of these problems were found in the published files. It does not prove that a publisher is honest.</p>
+      </div>
+    </section>
+
+    <section id="ci" class="band">
+      <div class="wrap">
+        <h2>Use it from the command line and in CI</h2>
+        <p>The same checks run in Node 22 with no dependencies. The exit code is 1 when high findings exist, so a build can stop before an unsafe network is published.</p>
+        <pre class="code">node cli/peercheck.mjs https://your.site/agents/your_network
+node cli/peercheck.mjs https://partner.site/their_network --origin https://your.site --json
+node cli/peercheck.mjs https://your.site/agents/your_network --fail-on medium</pre>
+        <p>This site is itself an open agentic website: its <a href="agent-manifest.json">agent-manifest.json</a>, <a href="peercheck.network.json">network</a> and <a href="links.json">links.json</a> are public, and PeerCheck gives itself grade A.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>PeerCheck is open source (MIT). Built for the Open Agentic Web Challenge on the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">Worldwide Agentic Web MVP spec</a>. The browser runtime is nsDeploy's, from the spec's reference skill (Apache-2.0). Test networks live on a second origin: <a href="https://peercheck-fixtures.vercel.app/">peercheck-fixtures</a>.</p>
+    </div>
+  </footer>
+  <script type="module">
+    import { CHECK_CATALOG } from "./app.js";
+    const body = document.getElementById("check-table");
+    for (const c of CHECK_CATALOG) {
+      const tr = document.createElement("tr");
+      for (const v of [c.group, "§" + c.spec, c.checks]) { const td = document.createElement("td"); td.textContent = v; tr.append(td); }
+      body.append(tr);
+    }
+  </script>
+</body>
+</html>

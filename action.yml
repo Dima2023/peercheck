@@ -1,0 +1,22 @@
+name: PeerCheck
+description: Check an open agentic web network (yours or a partner's) and fail the build on high findings.
+inputs:
+  url:
+    description: Network URL, e.g. https://your.site/agents/your_network
+    required: true
+  origin:
+    description: Your site's origin, to check the CORS header a browser on your site needs
+    required: false
+    default: https://caller.example
+  fail-on:
+    description: high, medium or never
+    required: false
+    default: high
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - shell: bash
+      run: node "$GITHUB_ACTION_PATH/cli/peercheck.mjs" "${{ inputs.url }}" --origin "${{ inputs.origin }}" --fail-on "${{ inputs.fail-on }}"

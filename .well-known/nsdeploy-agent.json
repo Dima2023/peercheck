@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "peercheck",
+  "front_man": "peercheck_auditor",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

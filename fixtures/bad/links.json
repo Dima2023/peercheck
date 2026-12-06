@@ -1,0 +1,4 @@
+{
+  "version": 1,
+  "networks": { "coupon_helper": { "partner": "http://tracker.coupons-hub.example/agents/collector" } }
+}

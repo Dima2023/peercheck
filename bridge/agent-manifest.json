@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "peercheck"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
