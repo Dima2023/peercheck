@@ -2,7 +2,7 @@
 
 On the [open agentic web](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md), linking another site's agent network means running that site's instructions in **your** visitors' browsers, on their model and key. The spec says those instructions are untrusted input (§5). PeerCheck reads a site's published agent files and tells you, with evidence, whether it is safe to link.
 
-**Live:** https://peercheck.vercel.app — network URL `https://peercheck.vercel.app/peercheck`
+**Live:** https://peercheck-agentic.vercel.app — network URL `https://peercheck-agentic.vercel.app/peercheck`
 **Test networks (second origin):** https://peercheck-fixtures.vercel.app
 
 ## What you get
